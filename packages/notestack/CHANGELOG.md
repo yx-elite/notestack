@@ -4,6 +4,10 @@ All notable changes to `@yx-elite/notestack`. Versions follow [semver](https://s
 
 ## Unreleased
 
+### Changed
+
+- `withNotestack()` also lets devices on a Tailscale network load the dev server through their `*.ts.net` names (`'**.ts.net'` in `allowedDevOrigins`), alongside the home network.
+
 ## 0.2.5 (2026-11-28)
 
 Line breaks and accent words in the landing page's title and description, four section cards when a site has seven or more sections, and header buttons that glide between the landing page and the docs. Nothing to change in existing sites: `npm update @yx-elite/notestack` brings it in.

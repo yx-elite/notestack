@@ -22,7 +22,8 @@ export function withNotestack(config: NextConfig = {}): NextConfig {
     reactStrictMode: true,
     // Dev server only: lets phones and tablets on the home network load the dev scripts.
     // Without it Next.js blocks them, and buttons stay dead when testing on a phone.
-    allowedDevOrigins: ['192.168.*.*', '10.*.*.*'],
+    // '**.ts.net' covers Tailscale MagicDNS names (machine.tailnet.ts.net) and Tailscale Serve.
+    allowedDevOrigins: ['192.168.*.*', '10.*.*.*', '**.ts.net'],
     ...config,
     // The installed theme's version, for the version pill on Notestack's own landing page
     env: { ...config.env, ...(version && { NOTESTACK_VERSION: version }) },
