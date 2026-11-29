@@ -4,6 +4,10 @@ All notable changes to `@yx-elite/notestack`. Versions follow [semver](https://s
 
 ## Unreleased
 
+## 0.2.6 (2026-11-30)
+
+Even spacing for the first section title inside a sidebar folder, and dev-server access over Tailscale. Nothing to change in existing sites: `npm update @yx-elite/notestack` brings it in.
+
 ### Changed
 
 - `withNotestack()` also lets devices on a Tailscale network load the dev server through their `*.ts.net` names (`'**.ts.net'` in `allowedDevOrigins`), alongside the home network.
