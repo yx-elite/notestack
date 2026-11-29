@@ -8,6 +8,10 @@ All notable changes to `@yx-elite/notestack`. Versions follow [semver](https://s
 
 - `withNotestack()` also lets devices on a Tailscale network load the dev server through their `*.ts.net` names (`'**.ts.net'` in `allowedDevOrigins`), alongside the home network.
 
+### Fixed
+
+- In the sidebar, the first section title inside a folder is now spaced like the pages around it: no longer squeezed under the folder's name, and no wider gap after the folder's overview page.
+
 ## 0.2.5 (2026-11-28)
 
 Line breaks and accent words in the landing page's title and description, four section cards when a site has seven or more sections, and header buttons that glide between the landing page and the docs. Nothing to change in existing sites: `npm update @yx-elite/notestack` brings it in.
