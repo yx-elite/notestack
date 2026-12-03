@@ -1,0 +1,160 @@
+---
+title: Sidebar
+description: Order pages, group them under section titles, add folders that open and close, and set icons, links and the fixed part on top.
+icon: PanelLeft
+---
+
+The sidebar builds itself from the files in `content/docs/`. You change it with `meta.json` files, one per folder.
+
+| Part | Where it comes from |
+| --- | --- |
+| The banner and its button | `name`, `description` and `bannerLink` in [`site.config.ts`](/docs/configuration) |
+| Quick links, always in view | `links` in [`site.config.ts`](/docs/configuration#quick-links) |
+| Section titles, folders and pages | Your files and their `meta.json` |
+| A page's name and icon | `title` and `icon` in the page's [frontmatter](/docs/pages#frontmatter) |
+
+## Order the pages
+
+Without a `meta.json`, a folder lists its pages A to Z, then its folders. To choose the order, list the file names without `.mdx`:
+
+```json title="content/docs/meta.json"
+{
+  "pages": ["---Start here---", "index", "---Notes---", "networking", "storage", "...", "---Reference---", "glossary"]
+}
+```
+
+| Entry | What it does |
+| --- | --- |
+| `"glossary"` | A page or a folder, by its name |
+| `"---Notes---"` | A section title |
+| `"---[BookOpen]Notes---"` | A section title with an icon |
+| `"...example"` | Everything in the `example` folder, placed here without the folder around it |
+| `"..."` | Everything not listed elsewhere, A to Z |
+| `"z...a"` | The same, Z to A. Good for dated notes |
+| `"!drafts"` | Leaves `drafts` out of `"..."` |
+| `"[Text](https://example.com)"` | A link. Other websites open in a new tab |
+| `"[Rocket][Text](https://example.com)"` | A link with an icon |
+
+Icons are [Lucide](https://lucide.dev/icons) names, such as `BookOpen`.
+
+<Callout type="warn" title="A new page doesn't show up?">
+If a folder's `meta.json` lists its pages and has no `"..."`, pages you add later are left out. Add the page's name to `pages`, or keep `"..."` in the list.
+</Callout>
+
+A page left out of the sidebar is still published, and search still finds it. To keep a draft private, don't commit it.
+
+## Section titles
+
+`---Title---` at the top level starts a section: a small grey label with the pages below it. Each section also becomes a card on the [landing page](/docs/landing-page#sections).
+
+## Folders
+
+A folder is a row that opens and closes. The one that holds the current page opens by itself. Its own `meta.json` names and orders it:
+
+<Files>
+  <Folder name="content/docs" defaultOpen>
+    <File name="meta.json" />
+    <File name="index.mdx" />
+    <Folder name="networking" defaultOpen>
+      <File name="meta.json" />
+      <File name="index.mdx" />
+      <File name="vpc.mdx" />
+      <File name="subnets.mdx" />
+      <File name="dns-records.mdx" />
+    </Folder>
+  </Folder>
+</Files>
+
+```json title="content/docs/networking/meta.json"
+{
+  "title": "Networking",
+  "icon": "Network",
+  "defaultOpen": true,
+  "pages": ["vpc", "subnets", "dns-records"]
+}
+```
+
+| Field | What it does | Without it |
+| --- | --- | --- |
+| `title` | The folder's name | The title of its `index.mdx`, or the folder's file name |
+| `icon` | Its icon | The icon of its `index.mdx`, if it has one |
+| `defaultOpen` | `true` shows it open on every page | Closed, unless it holds the current page |
+| `pages` | What is inside, in order | Everything, A to Z |
+
+### The folder's own page
+
+A folder can have an overview page, `index.mdx`. Whether you list it decides what a click on the folder does:
+
+| In `pages` | A click on the folder | The overview |
+| --- | --- | --- |
+| Not listed | Opens the overview and the folder. The arrow only opens the folder | Is the folder's row |
+| `"index"` | Only opens the folder | Is a page inside, where you listed it |
+
+Both keep the same address, `/docs/networking`. A folder with no `index.mdx` only opens and closes.
+
+## Groups inside a folder
+
+A long folder is easier to read in groups. There are two ways:
+
+| | Section titles | Folders inside the folder |
+| --- | --- | --- |
+| Looks like | A label with a dot in the accent colour. Every page stays in view | A row of its own, opened with a click |
+| Good for | Groups of a few pages that readers look through together | A group of about eight pages or more, or a topic of its own |
+| Page addresses | Don't change | Gain the folder's name, unless it is in brackets |
+
+Section titles use the same `---Title---`:
+
+```json title="content/docs/networking/meta.json"
+{
+  "title": "Networking",
+  "pages": ["---Basics---", "vpc", "subnets", "---DNS---", "dns-records", "routing-policies"]
+}
+```
+
+For a folder inside, move the pages into it. Put its name in brackets to keep their addresses: `networking/(dns)/dns-records.mdx` is still `/docs/networking/dns-records`.
+
+```json title="content/docs/networking/meta.json"
+{
+  "title": "Networking",
+  "pages": ["vpc", "subnets", "(dns)"]
+}
+```
+
+```json title="content/docs/networking/(dns)/meta.json"
+{
+  "title": "DNS",
+  "pages": ["dns-records", "routing-policies"]
+}
+```
+
+Links by file, such as `./dns-records.mdx`, need the new path. Links by address stay as they are. Try to stay within two levels of folders, because each one indents the pages further.
+
+## Quick links and the banner
+
+The banner and the quick links stay in place while the page list scrolls. Both come from `site.config.ts`:
+
+```ts title="site.config.ts"
+links: [
+  { text: 'Home', url: '/', icon: 'House' },
+  { text: 'Glossary', url: '/docs/glossary', icon: 'BookA' },
+],
+bannerLink: { label: 'View on GitHub', href: 'https://github.com/you/your-notes' },
+```
+
+Use quick links for the two or three pages readers open most.
+
+## Several languages
+
+Each language has its own folder, such as `content/docs/zh-CN/`, with its own `meta.json` files and its own section titles. [Languages](/docs/languages) explains the folders.
+
+## How it looks
+
+The current page takes the accent colour, so it follows `accent` in `site.config.ts`. To change the width, set `--ns-sidebar-width` in `app/global.css`:
+
+```css title="app/global.css"
+:root {
+  --ns-sidebar-width: 300px;
+}
+```
+
+On a phone, the sidebar is a drawer, and on a tablet, a side panel. Both show the same pages.

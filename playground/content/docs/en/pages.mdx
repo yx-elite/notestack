@@ -1,6 +1,6 @@
 ---
-title: Pages and sidebar
-description: Pages and folders, frontmatter, the sidebar order, links between notes, and the components a note can use.
+title: Writing pages
+description: Pages and folders, frontmatter, links between notes, and the components a note can use.
 icon: FileText
 ---
 
@@ -56,30 +56,7 @@ A `meta.json` file in a folder sets the order of its pages. The starter's looks 
 }
 ```
 
-| Entry | What it does |
-| --- | --- |
-| `"index"`, `"glossary"` | A page or folder, by its file name without `.mdx` |
-| `"---Notes---"` | A section heading. On the landing page, each section becomes a card |
-| `"...example"` | Every page of the `example` folder, placed here without the folder around them |
-| `"..."` | Every page and folder not listed anywhere else, A to Z |
-| `"!drafts"` | Leaves `drafts` out of the sidebar |
-
-<Callout type="warn" title="A new page doesn't show up?">
-If a folder's `meta.json` lists its pages and has no `"..."`, pages you add later are left out. Add the page's name to `pages`, or keep `"..."` in the list.
-</Callout>
-
-Without a `meta.json`, a folder lists its pages A to Z. A folder's own `meta.json` can also name and style it:
-
-```json title="content/docs/networking/meta.json"
-{
-  "title": "Networking",
-  "icon": "Network",
-  "defaultOpen": true,
-  "pages": ["index", "vpc", "dns-records", "..."]
-}
-```
-
-`defaultOpen` shows the folder expanded in the sidebar. More options are in Fumadocs' [page conventions](https://fumadocs.dev/docs/next/page-conventions). How the sections become cards on the landing page is in [Landing page](/docs/landing-page#sections).
+`"..."` takes in every page not listed, so new pages show up by themselves. [Sidebar](/docs/sidebar) explains section titles, folders, icons and the rest.
 
 ## Links
 

@@ -1,0 +1,180 @@
+---
+title: Fonts
+description: Change the text, code and title fonts, use your own font file, set text sizes, and check a font's licence.
+icon: Type
+---
+
+The theme uses three fonts. Each has one variable, and every part of the site follows it:
+
+| Font | Used for | Variable | Set in |
+| --- | --- | --- | --- |
+| [Geist](https://vercel.com/font) | Text, headings, the sidebar and the site's name | `--font-sans` | `app/layout.tsx` |
+| [JetBrains Mono](https://www.jetbrains.com/lp/mono/) | Code and small labels | `--font-mono` | `app/layout.tsx` |
+| [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) | Each note's title and the landing page's section titles | `--ns-font-display` | The theme. Override it in `app/global.css` |
+
+On a site with several languages, the layout is `app/[lang]/layout.tsx`. Share images, and the glossary's letters and terms, keep their own fonts.
+
+## Text and code fonts
+
+Any font on [Google Fonts](https://fonts.google.com) works. Change the import and the two lines under it:
+
+```tsx title="app/layout.tsx"
+import { Inter, Fira_Code } from 'next/font/google'; // [!code highlight]
+
+const sans = Inter({ subsets: ['latin'], variable: '--font-sans' }); // [!code highlight]
+const mono = Fira_Code({ subsets: ['latin'], variable: '--font-mono' }); // [!code highlight]
+```
+
+- Write the font's name with underscores for spaces, such as `Fira_Code`.
+- Keep the `variable` names. The theme looks for exactly those two.
+- Leave the rest of the file as it is. `NotesRoot` already gets both variables through `className`.
+
+Inter and Fira Code are variable fonts, so one file holds every weight. For a font that isn't, list the weights the theme uses, or the build stops with `Missing weight for font`:
+
+```tsx title="app/layout.tsx"
+const sans = Poppins({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
+});
+```
+
+Next.js downloads the fonts when the site builds and serves them with your site, so readers never contact Google.
+
+## Title font
+
+Load the font next to the other two, with a variable of its own, and add that variable to `className`:
+
+```tsx title="app/layout.tsx"
+import { Geist, JetBrains_Mono, Lora } from 'next/font/google';
+
+const sans = Geist({ subsets: ['latin'], variable: '--font-sans' });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
+const title = Lora({ subsets: ['latin'], variable: '--font-title' }); // [!code ++]
+
+export default function Layout({ children }: { children: ReactNode }) {
+  return (
+    <NotesRoot site={site} className={`${sans.variable} ${mono.variable} ${title.variable}`}>
+      {children}
+    </NotesRoot>
+  );
+}
+```
+
+Then use it for titles, after the two imports:
+
+```css title="app/global.css"
+:root {
+  --ns-font-display: var(--font-title), 'Songti SC', 'Noto Serif SC', serif;
+}
+```
+
+The fonts after the first one are for letters it doesn't have, such as Chinese.
+
+To use your text font for titles, there is nothing to load:
+
+```css title="app/global.css"
+:root {
+  --ns-font-display: var(--font-sans);
+}
+```
+
+Titles are drawn at weight 400, because Instrument Serif has no bold. A sans-serif usually needs more:
+
+```css title="app/global.css"
+:is(.ns-page-title, .ns-home-h2, .ns-tile-title) {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+```
+
+## Your own font file
+
+Put the file in `app/fonts/` and load it with `next/font/local`. WOFF2 files are the smallest:
+
+```tsx title="app/layout.tsx"
+import localFont from 'next/font/local';
+
+const sans = localFont({ src: './fonts/MyFont.woff2', variable: '--font-sans' });
+```
+
+`src` starts from the layout's own folder, so in `app/[lang]/layout.tsx` it is `'../fonts/MyFont.woff2'`. If each weight is a separate file, list them:
+
+```tsx title="app/layout.tsx"
+const sans = localFont({
+  src: [
+    { path: './fonts/MyFont-Regular.woff2', weight: '400' },
+    { path: './fonts/MyFont-Medium.woff2', weight: '500' },
+    { path: './fonts/MyFont-SemiBold.woff2', weight: '600' },
+    { path: './fonts/MyFont-Bold.woff2', weight: '700' },
+  ],
+  variable: '--font-sans',
+});
+```
+
+## Check the licence
+
+Being able to download a font doesn't mean you may publish it. A website sends the font file to every reader, and a public repository shares it too.
+
+- **Open fonts** are safe to use. Most fonts on Google Fonts, and the theme's own three, use the Open Font License, which allows websites, commercial or not.
+- **Paid fonts**, sometimes called commercial fonts, need a licence that covers websites. *Commercial* means that the font is sold. A free, personal site needs the licence too, and many don't allow the file in a public repository.
+- **Trial fonts** are usually only for private tests and mock-ups, not for a published site.
+
+If you like a paid font, look for an open one with a similar shape.
+
+## Text sizes
+
+Text sizes follow fumadocs.dev, except each note's title and the description under it. These are the main ones. Change the ones you want in `app/global.css`, after the two imports:
+
+```css title="app/global.css"
+/* a note's text */
+.prose {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+/* a note's headings */
+.prose > h2 { font-size: 1.5rem; }
+.prose > h3 { font-size: 1.25rem; }
+
+/* a note's title: 2.375em, and 2.125em on phones */
+.ns-page-title { font-size: 2.375em; }
+
+/* the description under the title */
+.ns-page-description { font-size: 1rem; }
+```
+
+To make everything larger or smaller at once, change the root size, which most other sizes follow. `106.25%` is 17px in most browsers:
+
+```css title="app/global.css"
+html {
+  font-size: 106.25%;
+}
+```
+
+Use a percentage, so readers who set a larger size in their browser still get it.
+
+## Fonts already on the device
+
+To load no text font at all, remove the `next/font` import, its two lines and the `className` from `app/layout.tsx`. The site then uses the device's own fonts. To choose which ones, set the variables:
+
+```css title="app/global.css"
+:root {
+  --font-sans: 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: Menlo, Consolas, monospace;
+}
+```
+
+## Chinese, Japanese and Korean
+
+Geist and JetBrains Mono have no Chinese, Japanese or Korean letters, so the browser picks a font on the reader's device. To choose it, add `fallback`:
+
+```tsx title="app/layout.tsx"
+const sans = Geist({
+  subsets: ['latin'],
+  variable: '--font-sans',
+  fallback: ['PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'sans-serif'],
+});
+```
+
+These fonts aren't downloaded, so pages stay fast. Chinese titles use Songti on Apple devices and Noto Serif SC elsewhere, if the device has it.
