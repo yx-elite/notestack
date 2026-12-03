@@ -74,7 +74,7 @@
   "dependencies": {
     "@fontsource/instrument-serif": "^5.3.0",
     "@fumadocs/language": "^0.2.21",
-    "lucide-react": "^1.71.0"
+    "lucide-react": "^1.84.0"
   },
   "peerDependencies": {
     "@types/mdx": "*",
