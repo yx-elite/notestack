@@ -4,6 +4,10 @@ All notable changes to `@yx-elite/notestack`. Versions follow [semver](https://s
 
 ## Unreleased
 
+## 0.2.7 (2026-12-03)
+
+A restyled sidebar, with clearer folders and current page, and text sizes that follow fumadocs.dev. Nothing to change in existing sites: `npm update @yx-elite/notestack` brings it in.
+
 ### Changed
 
 - Sidebar folders open and close more softly, with a thinner, quieter arrow. Pages inside a folder are indented under the folder's name, with a line for every level (before, only the first), under the folder's icon when it has one. The folder that holds the current page has full-strength text.
@@ -11,6 +15,7 @@ All notable changes to `@yx-elite/notestack`. Versions follow [semver](https://s
 - Text sizes follow fumadocs.dev: *On this page* links are 13px (before, 14px) with tighter lines, section titles inside a sidebar folder are 12px (before, 13px), body text has a 1.75 line height (before, 1.8), and headings and sidebar section titles use normal letter spacing. Fonts and the note title don't change.
 - The description under a note's title is 16px, like body text (before, 18px).
 - Sidebar rows are 4px closer together on desktop (the phone and tablet menus keep their height), hover is a soft grey fill, and keyboard focus is a ring in the accent colour.
+- The theme needs `lucide-react` 1.84.0 or newer (before, 1.71.0), which `npm update` installs.
 
 ## 0.2.6 (2026-11-30)
 
