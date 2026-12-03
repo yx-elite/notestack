@@ -4,6 +4,12 @@ All notable changes to `@yx-elite/notestack`. Versions follow [semver](https://s
 
 ## Unreleased
 
+### Changed
+
+- Sidebar folders open and close more softly, with a thinner, quieter arrow. Pages inside a folder are indented under the folder's name, with a line for every level (before, only the first), under the folder's icon when it has one. The folder that holds the current page has full-strength text.
+- The current page in the sidebar has a fill tinted with the accent colour and, inside a folder, an accent bar on the line. In light mode its text is a little darker than the accent, so it stays readable on the fill.
+- Sidebar rows are 4px closer together on desktop (the phone and tablet menus keep their height), hover is a soft grey fill, and keyboard focus is a ring in the accent colour.
+
 ## 0.2.6 (2026-11-30)
 
 Even spacing for the first section title inside a sidebar folder, and dev-server access over Tailscale. Nothing to change in existing sites: `npm update @yx-elite/notestack` brings it in.
