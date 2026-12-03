@@ -87,7 +87,7 @@ export function createNotesPage<C extends NotesLoaderConfig>({
         })}
       >
         <DocsTitle className="ns-page-title">{page.data.title}</DocsTitle>
-        <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
+        <DocsDescription className="ns-page-description mb-0">{page.data.description}</DocsDescription>
         <div className="flex flex-row gap-2 items-center border-b pb-6">
           <MarkdownCopyButton markdownUrl={markdownUrl} />
           <ViewOptionsPopover markdownUrl={markdownUrl} githubUrl={githubUrl} />
