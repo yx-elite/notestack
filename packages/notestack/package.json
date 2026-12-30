@@ -72,7 +72,7 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/instrument-serif": "^6.0.0",
     "@fumadocs/language": "^0.2.21",
     "lucide-react": "^1.94.0"
   },
